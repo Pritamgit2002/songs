@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import QueryProvider from "@/providers/query-provider";
+import { Toaster } from "@/components/ui/sonner"
+import { ConversationProvider } from "@/context/conversation-context";
+import { ChatSidebar } from "@/components/chat-sidebar";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -25,9 +29,17 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased  flex h-screen bg-slate-100`}
       >
-        {children}
+        <QueryProvider>
+          <ConversationProvider>
+            <div className="w-72 border-r bg-white">
+              <ChatSidebar />
+            </div>
+            {children}
+          </ConversationProvider>
+        </QueryProvider>
+        <Toaster />
       </body>
     </html>
   );
