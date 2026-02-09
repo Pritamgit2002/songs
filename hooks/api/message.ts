@@ -3,15 +3,23 @@ import { api } from "../../lib/api";
 import { TApiPromise, TMutationOpts, TQueryOpts } from "../../types/api";
 import { Message } from "@/types/model/message";
 
-type TSendMessageReq = {
+export type TSendMessageReq = {
     conversationId: string;
     message?: string;
-    file?: File;
-}
+    file?: {
+        data: string;
+        fileName?: string;
+        mimeType?: string;
+    };
+};
 
 const sendMessage = (params: TSendMessageReq): TApiPromise<undefined> => {
-    return api.post("/api/v1/message", params)
-}
+    const { conversationId, ...body } = params;
+
+    return api.post(`/api/v1/message/${conversationId}`, body);
+};
+
+
 
 export const useSendMessage = (
     options?: TMutationOpts<TSendMessageReq>,
@@ -21,7 +29,9 @@ export const useSendMessage = (
         mutationFn: (params: TSendMessageReq) => sendMessage(params),
         ...options,
     });
-}
+};
+
+
 
 const getAllMessages = (conversationId: string): TApiPromise<Message[]> => {
     return api.get(`/api/v1/message/${conversationId}`)

@@ -15,8 +15,7 @@ export const useCreateConversation = (
     options?: TMutationOpts<TCreateConversationReq>
 ) => {
     return useMutation({
-        mutationKey: ["create-conversation"],
-        mutationFn: (params: TCreateConversationReq) => createConversation(params),
+        mutationKey: ["create-conversation"], mutationFn: (params: TCreateConversationReq) => createConversation(params),
         ...options,
     });
 }
